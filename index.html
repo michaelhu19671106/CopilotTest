@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>任務管理器</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+			<div class="container">
+				<header class="site-header">
+					<div class="header-row">
+						<h1>任務管理器</h1>
+						<div class="header-controls">
+							<button id="theme-toggle" class="btn-icon" aria-pressed="false" aria-label="切換深色/淺色主題">切換主題</button>
+						</div>
+						<p class="lead">新增、刪除並標記任務為已完成 — 支援鍵盤操作與輔助技術</p>
+					</div>
+				</header>
+
+				<main>
+			<section aria-labelledby="add-task-heading" class="add-section">
+				<h2 id="add-task-heading">新增任務</h2>
+				<form id="task-form">
+					<label for="task-input" class="visually-hidden">任務內容</label>
+					<input id="task-input" name="task" type="text" placeholder="輸入新任務並按 Enter 或按新增" aria-describedby="task-help" required />
+					<button type="submit" id="add-btn">新增</button>
+				</form>
+				<p id="task-help" class="help">請輸入 1–200 個字元。</p>
+			</section>
+
+			<!-- 篩選按鈕 -->
+			<section class="filter-section" aria-label="篩選任務">
+				<div class="filters" role="toolbar" aria-label="任務篩選">
+					<button class="filter-btn" data-filter="all" aria-pressed="true">全部</button>
+					<button class="filter-btn" data-filter="pending" aria-pressed="false">待完成</button>
+					<button class="filter-btn" data-filter="completed" aria-pressed="false">已完成</button>
+				</div>
+			</section>
+
+			<section aria-labelledby="tasks-heading" class="tasks-section">
+				<h2 id="tasks-heading">任務清單</h2>
+				<ul id="tasks" class="task-list" aria-live="polite">
+					<!-- 預設為空，JS 會管理列表 -->
+				</ul>
+					</section>
+
+						<div id="status" class="visually-hidden" aria-live="polite" role="status"></div>
+					</main>
+
+					<footer class="site-footer">
+						<small>提示：使用方向鍵以及空格或 Enter 來切換任務完成狀態。</small>
+					</footer>
+				</div>
+
+		<script src="app.js" defer></script>
+	</body>
+	</html>

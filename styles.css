@@ -1,0 +1,165 @@
+/* Modern responsive styles for the task manager */
+:root{
+  /* dark theme variables (default) */
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#4f46e5;
+  --success:#10b981;
+  --danger:#ef4444;
+  --surface:#0b1220;
+  --glass: rgba(255,255,255,0.03);
+  --radius:12px;
+  --max-width:720px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg,var(--bg) 0%, #071022 100%);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+}
+
+:focus{outline:3px solid rgba(79,70,229,0.25);outline-offset:3px}
+
+.container{
+  width:100%;
+  max-width:var(--max-width);
+}
+
+.site-header{ text-align:center; margin-bottom:1.25rem }
+.site-header h1{ margin:0; font-size:1.75rem }
+.lead{ margin:0.25rem 0 0; color:var(--muted); font-size:0.95rem }
+
+/* header controls */
+.header-row{ display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.header-controls{ display:flex; gap:0.5rem; align-items:center }
+.btn-icon{ background:transparent; border:none; color:var(--muted); cursor:pointer; padding:0.35rem; border-radius:8px }
+.btn-icon:hover{ background:rgba(255,255,255,0.02); color:#fff }
+
+/* Light theme overrides */
+:root.light{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #4f46e5; /* keep accent */
+  --surface: #f8fafc;
+  --glass: rgba(2,6,23,0.03);
+  color-scheme: light;
+}
+
+main{
+  width:100%;
+}
+
+.add-section{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--radius);
+  padding:1rem;
+  margin-bottom:1rem;
+  box-shadow:0 6px 18px rgba(2,6,23,0.6);
+}
+
+form{ display:flex; gap:0.5rem; }
+input[type="text"]{
+  flex:1;
+  padding:0.75rem 1rem;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:var(--glass);
+  color:inherit;
+  font-size:1rem;
+}
+
+button{
+  background:linear-gradient(180deg,var(--accent),#3730a3);
+  color:white;
+  border:none;
+  padding:0 1rem;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+}
+button:active{ transform:translateY(1px) }
+
+.help{ color:var(--muted); font-size:0.85rem; margin-top:0.5rem }
+
+/* Filter toolbar */
+.filter-section{ margin:0.75rem 0 }
+.filters{ display:flex; gap:0.5rem; flex-wrap:wrap }
+.filter-btn{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--muted);
+  padding:0.45rem 0.75rem;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+.filter-btn[aria-pressed="true"]{
+  background:linear-gradient(180deg,var(--accent),#3730a3);
+  color:white;
+  border-color:rgba(79,70,229,0.6);
+}
+.filter-btn:focus{ outline:3px solid rgba(79,70,229,0.18); outline-offset:2px }
+
+
+.task-list{ list-style:none; padding:0; margin:0; display:grid; gap:0.5rem }
+.task-item{
+  display:flex;
+  align-items:center;
+  gap:0.75rem;
+  padding:0.75rem;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.02);
+}
+
+.task-item .label{
+  flex:1;
+}
+
+.task-item.completed{
+  opacity:0.7;
+  text-decoration:line-through;
+}
+
+.checkbox{
+  width:20px; height:20px; display:inline-grid; place-items:center;
+}
+.checkbox input{ width:18px; height:18px }
+
+.btn-icon{
+  background:transparent; border:none; color:var(--muted); cursor:pointer; padding:0.35rem; border-radius:8px
+}
+.btn-icon:hover{ background:rgba(255,255,255,0.02); color:#fff }
+.btn-delete{ color:var(--danger) }
+
+.visually-hidden{ position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap }
+
+.site-footer{ margin-top:1rem; color:var(--muted); text-align:center }
+
+/* Responsive */
+@media (max-width:520px){
+  body{ padding:1rem }
+  .site-header h1{ font-size:1.25rem }
+  button{ padding:0 0.8rem }
+  input[type="text"]{ padding:0.6rem }
+}
+
+/* Small layout wrapper to center content nicely */
+body > .container { display:block; width:100%; max-width:var(--max-width); }
+
+/* Focus-visible for keyboard users */
+:focus:not(:focus-visible){ outline: none }
+
+/* small utility */
+.small{ font-size:0.85rem; color:var(--muted) }
